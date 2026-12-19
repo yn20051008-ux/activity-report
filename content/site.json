@@ -6,5 +6,5 @@
   "links": [
     { "label": "お問い合わせ", "url": "mailto:hello@example.com" }
   ],
-  "repo": { "owner": "", "name": "", "branch": "main" }
+  "repo": { "owner": "yn20051008-ux", "name": "activity-report", "branch": "main" }
 }
