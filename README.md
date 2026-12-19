@@ -7,10 +7,10 @@
 - タグ絞り込み・キーワード検索、写真ギャラリー、拡大ビューア(スワイプ・矢印キー対応)
 - 「動きを減らす」設定の端末ではアニメーションを止めます
 
-## 公開のしかた(最初の1回)
+## 公開のしくみ
 
-1. GitHub のリポジトリで **Settings → Pages → Source** を **GitHub Actions** にする
-2. `main` に変更が入るたびに、自動で `https://<ユーザー名>.github.io/<リポジトリ名>/` に公開されます
+`main` に変更が入るたびに GitHub Actions が `gh-pages` ブランチを作り直し、`https://<ユーザー名>.github.io/<リポジトリ名>/` に公開されます。
+(Settings → Pages の Source は「Deploy from a branch」/ `gh-pages` / `/ (root)`)
 
 ※ 無料プランでは、Pages を使うにはリポジトリを **Public** にする必要があります。
 
