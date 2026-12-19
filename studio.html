@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>投稿スタジオ</title>
+<meta name="theme-color" content="#06070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="./"><span class="logo-mark"></span><span>サイトへ戻る</span></a>
+</header>
+
+<main class="studio report">
+  <p class="eyebrow">Studio</p>
+  <h1>活動報告を投稿</h1>
+  <p class="hint">文章と写真を入れて「公開する」を押すと、GitHub に保存され、1〜2分でサイトに反映されます。</p>
+
+  <form id="form">
+    <div class="panel">
+      <div class="field"><span>タイトル *</span><input id="title" required placeholder="例:春の植樹イベントを開催しました"></div>
+      <div class="row">
+        <div class="field"><span>日付 *</span><input id="date" type="date" required></div>
+        <div class="field"><span>場所</span><input id="location" placeholder="例:〇〇公園"></div>
+      </div>
+      <div class="field"><span>タグ(カンマ区切り)</span><input id="tags" placeholder="例:イベント, ボランティア"></div>
+      <div class="field"><span>一覧に出す要約(空欄なら本文の冒頭)</span><input id="summary"></div>
+    </div>
+
+    <div class="panel">
+      <h2>写真</h2>
+      <label class="drop" id="drop">
+        <input id="files" type="file" accept="image/*" multiple hidden>
+        <span>タップして写真を選ぶ(複数可)<br><small>1枚目が表紙になります。自動で軽量化されます。</small></span>
+      </label>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="panel">
+      <div class="field"><span>本文 *</span>
+        <textarea id="body" required placeholder="活動の内容を書きます。&#10;&#10;## 見出し&#10;**太字**、- 箇条書き、[リンク](https://…) が使えます。&#10;写真の「本文に挿入」を押すと、その位置に写真が入ります。"></textarea>
+      </div>
+      <p class="hint">選んだ写真はすべて記事末尾のギャラリーにも自動で並びます。</p>
+    </div>
+
+    <div class="panel">
+      <details id="settings">
+        <summary>接続設定(最初の1回だけ)</summary>
+        <div style="display:grid;gap:1rem">
+          <div class="row">
+            <div class="field"><span>GitHub ユーザー名 / 組織名</span><input id="owner" autocapitalize="off" autocomplete="off"></div>
+            <div class="field"><span>リポジトリ名</span><input id="repo" autocapitalize="off" autocomplete="off"></div>
+            <div class="field"><span>ブランチ</span><input id="branch" value="main" autocapitalize="off"></div>
+          </div>
+          <div class="field"><span>アクセストークン</span><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+          <p class="hint">GitHub → Settings → Developer settings → Fine-grained tokens で、<strong>このリポジトリだけ</strong>を対象に「Contents: Read and write」を付けたトークンを作って貼り付けます。トークンはこの端末のブラウザ内にだけ保存され、GitHub 以外には送信されません。共用の端末では使わないでください。</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <button class="btn" id="publish" type="submit">公開する</button>
+      <p class="log" id="log" aria-live="polite"></p>
+    </div>
+  </form>
+</main>
+<script type="module" src="assets/js/studio.js"></script>
+</body>
+</html>

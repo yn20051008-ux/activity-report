@@ -1,0 +1,10 @@
+{
+  "title": "軌跡",
+  "org": "あなたの団体名",
+  "tagline": "私たちの活動を、写真とことばで残していく場所。一つひとつの小さな一歩が、やがて大きな軌跡になります。",
+  "about": "ここに団体・活動の紹介文を書きます。**太字**や[リンク](https://example.com)も使えます。\n\nこの文章は `content/site.json` の `about` で変更できます。",
+  "links": [
+    { "label": "お問い合わせ", "url": "mailto:hello@example.com" }
+  ],
+  "repo": { "owner": "yn20051008-ux", "name": "activity-report", "branch": "main" }
+}
